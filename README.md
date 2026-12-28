@@ -1,322 +1,98 @@
 # DataMind AI
 
-### Turn Data into Decisions.
+**Turn Data into Decisions.** Explore sales and profit from a CSV or Excel file,
+ask questions in English or Arabic, and download a report for the current selection.
 
-DataMind AI is an AI-powered business intelligence and data
-analytics platform that transforms raw business data into
-actionable insights, interactive dashboards, and executive reports.
+حلّل المبيعات والأرباح من ملفك، واسأل بالعربية أو الإنجليزية، ثم نزّل تقريرًا حسب الفلاتر المختارة.
 
-The platform combines Python-based data processing with
-large language models to help users analyze business performance
-and make data-driven decisions.
+[Live app](https://datamind-ai-faris.streamlit.app) · [Example sales file](examples/demo_sales.csv)
 
-## Live Demo
+## Try it in a minute
 
-https://datamind-ai-faris.streamlit.app
+The app opens with 12 fictional sales lines from January through June 2025.
+No account or API key is needed to explore the dashboard.
 
-## Project Overview
+1. In **Overview**, compare $2,000 in revenue with $370 in profit. Two lines
+   belong to order 001, so the dashboard counts 11 orders.
+2. Select **West** under **Filters → Region**. Revenue changes to $820 and profit to $165.
+3. Open **Reports** to download the filtered HTML report. Use your browser's
+   print dialog to save it as a PDF.
+4. Clear the filter. With the assistant enabled, ask **ما المنطقة الأكثر ربحًا؟**
+   or **Which region has the highest profit?** West leads with $165.
+   Expand the analysis plan to check how the question was interpreted.
 
-Businesses often store valuable information in Excel and CSV
-files but lack efficient tools to analyze and interpret their data.
+## Use your own data
 
-DataMind AI addresses this challenge by providing an integrated
-platform for data preparation, business analytics, interactive
-visualization, and natural language data analysis.
+Upload a CSV or XLSX file in the sidebar. Choose the worksheet or check the CSV
+encoding and delimiter. Confirm the date and number formats, then review
+**Column Mapping** and **Data Quality** before using the results.
 
-## Key Features
+| Business field | Example header | What it enables |
+| --- | --- | --- |
+| Sales | المبيعات | Total revenue |
+| Profit | الربح | Total profit and, with sales, profit margin |
+| Order ID | رقم الطلب | Distinct orders and, with sales, average order value |
+| Customer ID | رقم العميل | Distinct customers |
+| Order Date | تاريخ الطلب | Monthly trends and year filters |
+| Region, Category, Product Name | المنطقة، الفئة، اسم المنتج | Filters, breakdowns and rankings |
 
-### Data Upload
-- Upload CSV and Excel files.
-- Automatic CSV encoding and delimiter detection.
-- Flexible column mapping.
-- Interactive data preview.
+Each row should represent a sales line. Repeating a full order total on every
+line will inflate revenue. Duplicate removal is optional. Changing currency
+only changes the displayed label.
 
-### Data Cleaning and Quality
-- Missing value detection.
-- Duplicate record detection.
-- Optional duplicate removal.
-- Data type validation.
-- Invalid value detection.
-- Date and numeric format handling.
+Totals use available values. Average order value divides revenue by distinct
+orders. Margin divides profit by revenue and multiplies by 100. Ratios with
+missing inputs or a zero denominator display **N/A**. The assistant requires
+complete inputs for the requested metric.
 
-### Business Analytics
-- Descriptive analytics.
-- Sales and profitability analysis.
-- Trend analysis.
-- Regional performance analysis.
-- Product performance analysis.
-- Interactive data filtering.
+## How the assistant works
 
-### Key Performance Indicators
+Groq receives the question and mapped field names. It proposes an analysis plan.
+Python validates the operation, metric, grouping and filters. Pandas calculates
+the answer on the dashboard selection using the same KPI functions as the report.
 
-| KPI | Definition |
-| --- | --- |
-| Total Revenue | Sum of sales values |
-| Total Profit | Sum of profit values |
-| Total Orders | Number of distinct order IDs |
-| Total Customers | Number of distinct customer IDs |
-| Average Order Value | Revenue divided by distinct orders |
-| Profit Margin | Total profit divided by revenue, multiplied by 100 |
+Supported questions cover one metric at a time, with exact filters, totals,
+grouping, rankings or monthly trends. Forecasts and causal explanations are
+outside the current scope. Check the plan if a question could have multiple meanings.
 
-### Interactive Data Visualization
-- Monthly sales trends.
-- Sales by category.
-- Profit by region.
-- Top-performing products.
-- Sales distribution.
-- Sales and profit relationships.
+Uploaded files are processed on the Streamlit server. Dataset rows are excluded
+from the Groq request. Keep private records out of questions and use a trusted
+deployment for sensitive data.
 
-### AI Assistant
-- Supports English and Arabic questions.
-- Uses Groq API for natural language understanding.
-- Converts supported questions into structured analysis operations.
-- Performs calculations using Python and Pandas.
-- Returns data-driven results instead of AI-generated numbers.
-- Respects the selected dashboard filters.
-- Handles unsupported questions gracefully.
+## Run locally
 
-### Business Insights
-- Identifies business opportunities.
-- Highlights performance issues.
-- Analyzes sales and profitability patterns.
-- Provides recommendations supported by numerical evidence.
-
-### Executive Reports
-- Business performance summaries.
-- Key performance indicators.
-- Data-driven findings and recommendations.
-- Printable reports that can be saved as PDF.
-
-## Technology Stack
-
-| Technology | Purpose |
-| --- | --- |
-| Python | Core application development |
-| Pandas | Data processing and analytics |
-| NumPy | Numerical operations |
-| Streamlit | Web application interface |
-| Plotly | Interactive data visualization |
-| Groq API | Natural language understanding |
-| OpenPyXL | Excel file processing |
-| Python-dotenv | Environment variable management |
-| Git | Version control |
-| GitHub | Source code management |
-| Streamlit Community Cloud | Cloud deployment |
-
-## System Architecture
-
-```mermaid
-flowchart TD
-    A[User] --> B[Streamlit Interface]
-    B --> C[CSV or Excel Upload]
-    C --> D[Data Cleaning and Validation]
-    D --> E[Python Analytics Engine]
-    E --> F[KPI Dashboard]
-    E --> G[Plotly Visualizations]
-    E --> H[Business Insights]
-    B --> I[Natural Language Question]
-    I --> J[Groq LLM API]
-    J --> K[Validated Analysis Plan]
-    K --> E
-    E --> L[Verified AI Assistant Results]
-    E --> M[Executive Reports]
-```
-
-## AI Workflow
-
-DataMind AI separates natural language understanding from
-numerical calculations.
-
-1. The user submits a business question.
-2. The language model interprets the question.
-3. The application validates the requested analysis.
-4. Python executes the supported analytical operation.
-5. The application displays the calculated results.
-
-The language model is not responsible for generating
-or performing the numerical calculations.
-
-## Example AI Questions
-
-- What is the total revenue?
-- What is the profit margin?
-- Which region has the highest profit?
-- Show the top 5 products by sales.
-- Show the monthly sales trend in 2017.
-- What is the total number of customers?
-
-The assistant also supports equivalent questions in Arabic.
-
-## Dataset
-
-The project was developed and tested using the Sample
-Superstore dataset, containing:
-
-- 9,994 records.
-- 21 columns.
-- Sales and profit information.
-- Customer and product information.
-- Geographic and time-based business data.
-
-The original dataset is not included in this repository.
-
-Users can upload compatible CSV or Excel datasets
-through the application.
-
-## Sample Analysis Results
-
-Results obtained using the Sample Superstore dataset:
-
-| Business Metric | Result |
-| --- | ---: |
-| Total Revenue | $2,297,200.86 |
-| Total Profit | $286,397.02 |
-| Total Orders | 5,009 |
-| Total Customers | 793 |
-| Average Order Value | $458.61 |
-| Profit Margin | 12.47% |
-
-These results represent the full sample dataset
-without dashboard filters.
-
-## Project Structure
-
-```text
-DataMind-AI/
-│
-├── app/
-│   └── app.py
-│
-├── src/
-│   ├── __init__.py
-│   ├── data_loader.py
-│   ├── data_cleaning.py
-│   └── ai_assistant.py
-│
-├── tests/
-│   └── check_ai_connection.py
-│
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-## Installation and Local Setup
-
-### 1. Clone the Repository
+Tested with Python 3.12. From a terminal:
 
 ```bash
 git clone https://github.com/FarsAloufi-cmyk/DataMind-AI.git
 cd DataMind-AI
-```
-
-Repository access is required while it remains private.
-
-### 2. Create a Virtual Environment
-
-```bash
 python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app/app.py
 ```
 
-### 3. Install Dependencies
+On Windows PowerShell, replace the activation line with
+`& .\.venv\Scripts\Activate.ps1`.
 
-On Windows:
+For the optional assistant, set `GROQ_API_KEY` in the environment or a local
+`.env` file in the project root and restart Streamlit. Keep the key out of Git.
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
+## Code and tests
 
-### 4. Configure the API Key
+| File | Responsibility |
+| --- | --- |
+| [app/app.py](app/app.py) | Streamlit interface, filters, Plotly charts and printable reports |
+| [src/data_loader.py](src/data_loader.py) | CSV and Excel input, CSV export |
+| [src/data_cleaning.py](src/data_cleaning.py) | Bilingual field matching, parsing and quality checks |
+| [src/metrics.py](src/metrics.py) | Shared KPI and grouped calculations |
+| [src/ai_assistant.py](src/ai_assistant.py) | Groq request, plan validation and execution |
 
-Create a local `.env` file in the project root:
-
-```env
-GROQ_API_KEY=your_api_key_here
-```
-
-Never commit or share your actual API key.
-
-### 5. Run the Application
-
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run app/app.py
-```
-
-### 6. Verify the AI Connection
-
-```powershell
-.\.venv\Scripts\python.exe tests/check_ai_connection.py
-```
-
-## Security and Privacy
-
-- API credentials are stored outside the source code.
-- Environment files are excluded from version control.
-- AI requests use questions and field information rather
-  than sending complete dataset rows to the language model.
-- Analytical operations are validated before execution.
-- Numerical results are calculated using Python.
-- Local datasets are excluded from the repository.
-
-Users should avoid uploading confidential information
-or including sensitive records in AI questions.
-
-## Testing
-
-The following functionality has been manually tested:
-
-- CSV and Excel file uploads.
-- Data cleaning and validation.
-- KPI calculations.
-- Dashboard filters.
-- Interactive visualizations.
-- English and Arabic AI questions.
-- Consistency between AI results and dashboard metrics.
-- Unsupported question handling.
-- Report generation and saving as PDF.
-- Cloud deployment.
-
-## Limitations
-
-- Designed primarily for structured business datasets.
-- KPI availability depends on the available dataset columns.
-- AI analysis is limited to supported analytical operations.
-- API availability and usage are subject to provider limits.
-- PDF reports are saved through the browser print functionality.
-- Advanced forecasting and database integration are not
-  implemented in the current version.
-
-## Future Improvements
-
-- SQL and database integration.
-- Predictive analytics and sales forecasting.
-- Expanded automated testing.
-- Built-in demonstration dataset.
-- Custom dashboard generation.
-- Improved AI analysis capabilities.
-- Enhanced report automation.
-
-## Project Status
-
-Version: V3
-
-Status: Functional MVP - Deployed and Manually Tested
+Run the offline tests with `python -m unittest discover -s tests`.
+To send a separate live test request to Groq, run
+`python tests/check_ai_connection.py` with your key configured.
 
 ## Author
 
-Faris Aloufi
-
-Information Systems Student
-
-Interests:
-- Artificial Intelligence
-- Data Analytics
-- Business Intelligence
-- Information Systems
-
-GitHub:
-https://github.com/FarsAloufi-cmyk
-
----
-
-**DataMind AI | Turn Data into Decisions.**
+[Faris Aloufi](https://github.com/FarsAloufi-cmyk) · Information Systems Student
+Artificial Intelligence · Data Analytics · Business Intelligence
