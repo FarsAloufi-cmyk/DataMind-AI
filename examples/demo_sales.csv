@@ -1,0 +1,13 @@
+Order ID,Order Date,Customer ID,Region,Category,Product Name,Sales,Profit,Quantity
+001,2025-01-05,C01,Central,Office,Notebook,40,10,5
+001,2025-01-05,C01,Central,Office,Pen set,20,5,2
+002,2025-01-16,C02,West,Technology,Keyboard,140,35,2
+003,2025-02-03,C03,East,Furniture,Desk,300,60,1
+004,2025-02-22,C04,West,Office,Notebook,80,20,10
+005,2025-03-10,C01,Central,Technology,Monitor,400,80,2
+006,2025-03-18,C05,East,Furniture,Chair,120,-10,1
+007,2025-04-02,C02,West,Furniture,Desk,300,60,1
+008,2025-04-20,C06,Central,Technology,Keyboard,70,15,1
+009,2025-05-08,C05,East,Office,Pen set,30,5,3
+010,2025-05-16,C03,East,Technology,Monitor,200,40,1
+011,2025-06-12,C04,West,Furniture,Chair,300,50,2
