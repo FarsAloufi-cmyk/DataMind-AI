@@ -158,10 +158,7 @@ Superstore dataset, containing:
 - Customer and product information.
 - Geographic and time-based business data.
 
-The original dataset is not included in this repository.
-
-Users can upload compatible CSV or Excel datasets
-through the application.
+The original Sample Superstore dataset is not included. When it is absent, the application opens with 240 deterministic, explicitly labeled synthetic retail records so visitors can explore the dashboard without uploading a file. The sample analysis results below refer only to the previously tested Superstore dataset, not the built-in demo. Users can upload compatible CSV or Excel data.
 
 ## Sample Analysis Results
 
@@ -201,6 +198,8 @@ DataMind-AI/
 └── README.md
 ```
 
+The supported Streamlit entry point is `app/app.py`. The `src/` directory contains earlier standalone utilities; the current dashboards and AI planner are implemented in the entry point.
+
 ## Installation and Local Setup
 
 ### 1. Clone the Repository
@@ -210,7 +209,7 @@ git clone https://github.com/FarsAloufi-cmyk/DataMind-AI.git
 cd DataMind-AI
 ```
 
-Repository access is required while it remains private.
+The repository is public.
 
 ### 2. Create a Virtual Environment
 
@@ -226,7 +225,13 @@ On Windows:
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 4. Configure the API Key
+On macOS/Linux:
+
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+### 4. Configure the API Key (optional for dashboards)
 
 Create a local `.env` file in the project root:
 
@@ -234,7 +239,7 @@ Create a local `.env` file in the project root:
 GROQ_API_KEY=your_api_key_here
 ```
 
-Never commit or share your actual API key.
+Never commit or share your actual API key. An API key is needed only for the natural-language AI assistant, not the dashboards or reports.
 
 ### 5. Run the Application
 
@@ -242,7 +247,13 @@ Never commit or share your actual API key.
 .\.venv\Scripts\python.exe -m streamlit run app/app.py
 ```
 
-### 6. Verify the AI Connection
+On macOS/Linux:
+
+```bash
+.venv/bin/python -m streamlit run app/app.py
+```
+
+### 6. Verify the AI Connection (optional)
 
 ```powershell
 .\.venv\Scripts\python.exe tests/check_ai_connection.py
@@ -258,10 +269,16 @@ Never commit or share your actual API key.
 - Numerical results are calculated using Python.
 - Local datasets are excluded from the repository.
 
-Users should avoid uploading confidential information
-or including sensitive records in AI questions.
+The hosted Streamlit app processes uploaded files on its server, not exclusively on the user's device. Use non-sensitive or synthetic records in the public demo. AI requests can include question text and field names; never place private information in those questions. For sensitive work, run locally and review your provider's privacy terms.
 
 ## Testing
+
+Run the offline regression tests after installing requirements:
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
 
 The following functionality has been manually tested:
 
@@ -291,7 +308,6 @@ The following functionality has been manually tested:
 - SQL and database integration.
 - Predictive analytics and sales forecasting.
 - Expanded automated testing.
-- Built-in demonstration dataset.
 - Custom dashboard generation.
 - Improved AI analysis capabilities.
 - Enhanced report automation.
@@ -300,7 +316,7 @@ The following functionality has been manually tested:
 
 Version: V3
 
-Status: Functional MVP - Deployed and Manually Tested
+Status: Functional MVP — deployed previously and manually tested; the current demo fallback and regression tests support reproducibility.
 
 ## Author
 

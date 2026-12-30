@@ -78,6 +78,44 @@ NUMERIC_COLUMNS = ["Sales", "Profit", "Quantity", "Discount"]
 
 # Data loading
 
+def synthetic_demo_csv():
+    """Return deterministic fictional retail records; no customer data is used."""
+    from datetime import date, timedelta
+    from random import Random
+
+    rng = Random(42)
+    products = [
+        ("Technology", "Accessories", "Wireless mouse", 35),
+        ("Technology", "Accessories", "USB hub", 48),
+        ("Furniture", "Chairs", "Desk chair", 180),
+        ("Office Supplies", "Paper", "Notebook", 12),
+        ("Office Supplies", "Storage", "File organizer", 27),
+    ]
+    rows = []
+    for i in range(240):
+        category, subcategory, product, price = rng.choice(products)
+        qty = rng.randint(1, 5)
+        discount = rng.choice([0, 0.05, 0.10, 0.15])
+        sales = round(price * qty * (1 - discount), 2)
+        profit = round(sales - price * qty * rng.uniform(0.65, 0.9), 2)
+        opened = date(2025, 1, 1) + timedelta(days=rng.randrange(365))
+        rows.append({
+            "Order ID": f"DEMO-{i + 1:04d}",
+            "Order Date": opened.strftime("%m/%d/%Y"),
+            "Customer ID": f"C-{rng.randint(1, 85):03d}",
+            "Region": rng.choice(["Central", "East", "South", "West"]),
+            "Category": category,
+            "Sub-Category": subcategory,
+            "Segment": rng.choice(["Consumer", "Corporate", "Home Office"]),
+            "Product Name": product,
+            "Sales": sales,
+            "Profit": profit,
+            "Quantity": qty,
+            "Discount": discount,
+        })
+    return pd.DataFrame(rows).to_csv(index=False).encode("utf-8")
+
+
 def normalize_name(value):
     return re.sub(
         r"[\W_]+",
@@ -146,6 +184,17 @@ def read_csv(content, separator, encoding):
 
 
 def read_excel(content, sheet_name):
+
+    # Inspect original headers before pandas silently renames duplicate labels.
+    header = pd.read_excel(
+        BytesIO(content), sheet_name=sheet_name, engine="openpyxl",
+        header=None, nrows=1, dtype=str, keep_default_na=False
+    )
+    if not header.empty:
+        labels = [str(value).strip() for value in header.iloc[0]]
+        present = [value for value in labels if value]
+        if len(present) != len(set(present)):
+            raise ValueError("Duplicate Excel column names. Rename them in the source file.")
 
     return pd.read_excel(
         BytesIO(content),
@@ -1696,7 +1745,7 @@ def render_ai_assistant(
     st.caption(
         "Examples: Total revenue "
         "• Profit by region "
-        "• Sales trend in 2017 "
+        "• Monthly sales trend "
         "• Top 5 products by sales"
     )
 
@@ -2135,18 +2184,16 @@ def main():
 
         if is_sample:
 
-            if not DEFAULT_DATA.is_file():
-
+            if DEFAULT_DATA.is_file():
+                content = DEFAULT_DATA.read_bytes()
+                source_name = DEFAULT_DATA.name
+            else:
+                content = synthetic_demo_csv()
+                source_name = "synthetic_demo.csv"
                 st.info(
-                    "Upload a CSV or XLSX file to get started. "
-                    "The sample dataset is unavailable."
+                    "You're viewing 240 fictional retail records for demonstration. "
+                    "Upload your own CSV or Excel file to explore your data."
                 )
-
-                st.stop()
-
-            content = DEFAULT_DATA.read_bytes()
-
-            source_name = DEFAULT_DATA.name
 
         else:
 
